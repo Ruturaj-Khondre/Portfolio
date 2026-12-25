@@ -2,35 +2,16 @@
 
 import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import dynamic from "next/dynamic";
-
-// Dynamically import Lottie to avoid SSR issues
-const Lottie = dynamic(() => import("lottie-react"), { ssr: false });
 
 export default function LoadingScreen() {
-  const [animationData, setAnimationData] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    // Load the Lottie animation
-    fetch("/animations/loading.json")
-      .then((res) => res.json())
-      .then((data) => setAnimationData(data))
-      .catch((err) => console.error("Failed to load animation:", err));
+    const timer = setTimeout(() => {
+      setIsLoading(false);
+    }, 550);
 
-    // Simulate loading - wait for the page to be ready
-    const handleLoad = () => {
-      setTimeout(() => {
-        setIsLoading(false);
-      }, 1000); // Small delay to ensure everything is loaded
-    };
-
-    if (document.readyState === "complete") {
-      handleLoad();
-    } else {
-      window.addEventListener("load", handleLoad);
-      return () => window.removeEventListener("load", handleLoad);
-    }
+    return () => clearTimeout(timer);
   }, []);
 
   return (
@@ -39,55 +20,32 @@ export default function LoadingScreen() {
         <motion.div
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.5, ease: "easeInOut" }}
-          className="fixed inset-0 z-[9999] flex items-center justify-center bg-black backdrop-blur-3xl"
+          transition={{ duration: 0.35, ease: "easeInOut" }}
+          className="fixed inset-0 z-[9999] flex items-center justify-center bg-[#060608]"
         >
-          {/* Blur overlay */}
-          <div className="absolute inset-0 bg-black/80 backdrop-blur-2xl" />
+          <div className="flex flex-col items-center gap-5 px-6">
+            <div className="flex items-center gap-3">
+              <span className="w-2.5 h-2.5 bg-[#e11d2e] animate-pulse" />
+              <span className="font-display uppercase text-3xl sm:text-4xl tracking-wider text-[#f5f2eb]">
+                Ruturaj Khondre
+              </span>
+            </div>
 
-          {/* Loading content */}
-          <motion.div
-            initial={{ scale: 0.8, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={{ duration: 0.5 }}
-            className="relative z-10 flex flex-col items-center gap-8"
-          >
-            {/* Lottie Animation */}
-            {animationData && (
-              <div className="w-32 h-32 sm:w-40 sm:h-40 md:w-48 md:h-48">
-                <Lottie animationData={animationData} loop={true} />
-              </div>
-            )}
-
-            {/* Loading text */}
-            <motion.div
-              animate={{ opacity: [0.5, 1, 0.5] }}
-              transition={{
-                duration: 1.5,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-              className="text-white text-xl font-medium"
-            >
-              Loading...
-            </motion.div>
-
-            {/* Loading bar */}
-            <div className="w-64 h-1 bg-white/10 rounded-full overflow-hidden">
+            <div className="w-56 h-[2px] bg-zinc-900 overflow-hidden">
               <motion.div
                 initial={{ width: "0%" }}
                 animate={{ width: "100%" }}
-                transition={{
-                  duration: 1.5,
-                  ease: "easeInOut",
-                }}
-                className="h-full bg-gradient-to-r from-white via-gray-300 to-white"
+                transition={{ duration: 0.5, ease: "easeOut" }}
+                className="h-full bg-[#e11d2e]"
               />
             </div>
-          </motion.div>
+
+            <span className="text-[11px] font-mono uppercase tracking-[0.24em] text-[#8b8d98]">
+              Initializing Portfolio // ITISS
+            </span>
+          </div>
         </motion.div>
       )}
     </AnimatePresence>
   );
 }
-

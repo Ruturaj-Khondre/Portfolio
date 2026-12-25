@@ -1,5 +1,8 @@
 export interface Project {
     slug: string;
+    code?: string;
+    date?: string;
+    category?: string;
     title: string;
     subtitle: string;
     role: string;
@@ -23,12 +26,16 @@ export interface Project {
 export const projects: Project[] = [
     {
         slug: "gender-bias-detection",
+        code: "PRJ 01",
+        date: "2024-06-15",
+        category: "AI Research",
         title: "Gender Bias Detection in NLP",
         subtitle: "Quantifying and Mitigating Bias in Language Models",
         role: "AI Researcher",
         duration: "3 Months",
-        coverImage: "/gender-bias.png",
+        coverImage: "/darknet/project-gender-bias.jpg",
         technologies: ["Python", "TensorFlow", "BERT", "Pandas"],
+        githubUrl: "https://github.com/RuturajKhondre/gender-bias-tool",
         overview: "Large Language Models (LLMs) often inherit societal biases present in their training data. This project focused on identifying and quantifying gender bias in text classification models used for hiring and sentiment analysis.",
         methodology: [
             {
@@ -69,12 +76,16 @@ export const projects: Project[] = [
     },
     {
         slug: "asl-recognition-system",
+        code: "PRJ 02",
+        date: "2024-09-20",
+        category: "Computer Vision",
         title: "Real-time ASL Recognition",
         subtitle: "Bridging Communication Gaps with Computer Vision",
         role: "Computer Vision Engineer",
         duration: "4 Months",
-        coverImage: "/asl-recognition.png",
+        coverImage: "/darknet/project-asl-recognition.jpg",
         technologies: ["OpenCV", "MediaPipe", "PyTorch", "NumPy"],
+        githubUrl: "https://github.com/RuturajKhondre/ASL-Recognition-Project",
         overview: "Communication barriers exist for the Deaf and Hard-of-Hearing community. This system uses computer vision to translate American Sign Language (ASL) alphabets into text in real-time using a standard webcam.",
         methodology: [
             {
@@ -118,12 +129,16 @@ def process_frame(frame):
     },
     {
         slug: "network-security-scanner",
+        code: "PRJ 03",
+        date: "2025-01-12",
+        category: "Cybersecurity",
         title: "Automated Network Security Scanner",
         subtitle: "Proactive Vulnerability Assessment Tool",
         role: "Security Engineer",
         duration: "2 Months",
-        coverImage: "/network-security.png",
+        coverImage: "/darknet/project-network-scanner.jpg",
         technologies: ["Python", "Scapy", "Nmap", "Docker"],
+        githubUrl: "https://github.com/RuturajKhondre",
         overview: "Manual network audits are time-consuming and prone to error. This tool automates the discovery of open ports, potentially vulnerable services, and weak configurations within a local network.",
         methodology: [
             {

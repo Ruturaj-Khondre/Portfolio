@@ -1,46 +1,47 @@
 "use client";
 
-import React from 'react';
+import React from "react";
 import { InteractiveTerminal } from "@/components/ui/interactive-terminal";
-import { ProgressiveBlur } from "@/components/ui/progressive-blur";
-import { BlurFade } from "@/components/ui/blur-fade";
-import { BentoCard, BentoGrid } from "@/components/ui/bento-grid";
-import { FileTextIcon, RocketIcon, CodeIcon } from "@radix-ui/react-icons";
-import { AuroraText } from "@/components/ui/aurora-text";
 
 const Defense = () => {
-    return (
-        <section id="defense" className="relative py-12 sm:py-16 md:py-20 text-center bg-black overflow-hidden">
-            {/* Interactive Terminal Section - Now Below Cards */}
-            <div className="relative z-20 mb-8 sm:mb-10 md:mb-12 -mt-12 sm:-mt-14 md:-mt-16">
-                <BlurFade delay={0.4} inView>
-                    <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white px-4">
-                        Interactive <AuroraText colors={["#22c55e", "#ffffff", "#10b981", "#f0fdf4"]} speed={1.5}>Terminal</AuroraText> Experience
-                    </h1>
-                </BlurFade>
-                <BlurFade delay={0.6} inView>
-                    <p className="text-gray-400 mt-3 sm:mt-4 text-base sm:text-lg px-4">
-                        Try our command-line interface - Type commands to navigate and explore
-                    </p>
-                </BlurFade>
-            </div>
+  return (
+    <section
+      id="defense"
+      className="relative py-24 bg-[#08080b] border-t border-zinc-900 overflow-hidden font-editorial"
+    >
+      <div className="max-w-[1000px] mx-auto px-5 sm:px-6 relative z-10">
+        <div className="text-center mb-12">
+          <div className="inline-flex items-center gap-3 mb-3">
+            <span className="h-[2px] w-6 bg-[#e11d2e]" />
+            <span className="text-xs font-mono font-bold uppercase tracking-[0.2em] text-[#ff1e2e]">
+              Command Interface
+            </span>
+            <span className="h-[2px] w-6 bg-[#e11d2e]" />
+          </div>
+          <h2 className="font-display uppercase text-4xl sm:text-5xl md:text-6xl text-[#f5f2eb] leading-none">
+            Interactive Terminal
+          </h2>
+          <p className="text-[#8b8d98] mt-4 text-base sm:text-lg">
+            Navigate sections or inspect files straight from a simulated CLI shell.
+          </p>
+        </div>
 
-            {/* Interactive Terminal Component */}
-            <BlurFade delay={0.8} inView>
-                <div className="max-w-4xl mx-auto mb-12 sm:mb-14 md:mb-16 px-4 sm:px-6">
-                    <InteractiveTerminal />
+        <InteractiveTerminal />
 
-                    {/* Command hints */}
-                    <div className="mt-4 sm:mt-6 p-3 sm:p-4 bg-gradient-to-r from-black via-gray-900 to-white/10 border border-white/20 rounded-lg">
-                        <p className="text-xs sm:text-sm text-gray-300">
-                            <span className="text-white font-semibold">💡 Quick Start:</span> Type <code className="px-2 py-1 bg-black/50 rounded text-green-400">help</code> to see available commands, or try <code className="px-2 py-1 bg-black/50 rounded text-green-400">cd home</code> to navigate
-                        </p>
-                    </div>
-                </div>
-            </BlurFade>
-
-        </section>
-    );
+        <div className="mt-5 p-4 bg-[#0c0c10] border border-zinc-800 border-l-4 border-l-[#e11d2e] text-xs sm:text-sm font-mono text-[#8b8d98] flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
+          <span>
+            Try <code className="px-1.5 py-0.5 bg-[#060608] border border-zinc-800 text-[#ff1e2e]">help</code>
+          </span>
+          <span>
+            <code className="px-1.5 py-0.5 bg-[#060608] border border-zinc-800 text-[#f5f2eb]">cat cdac-itiss.txt</code>
+          </span>
+          <span>
+            <code className="px-1.5 py-0.5 bg-[#060608] border border-zinc-800 text-[#f5f2eb]">cd journey</code>
+          </span>
+        </div>
+      </div>
+    </section>
+  );
 };
 
 export default Defense;

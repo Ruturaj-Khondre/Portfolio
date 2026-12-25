@@ -3,7 +3,7 @@ title: "Zero Trust Architecture: A Guide"
 date: "2024-02-28"
 excerpt: "Why the 'trust but verify' model is dead, and how Zero Trust Architecture is protecting modern network infrastructures."
 tags: ["Networking", "Security", "Zero Trust"]
-coverImage: "/network-security.png"
+coverImage: "/darknet/blog-zero-trust.jpg"
 author: "Ruturaj Khondre"
 ---
 

@@ -1,85 +1,65 @@
 "use client";
 
 import React from "react";
-import { BlurFade } from "@/components/ui/blur-fade";
 import Link from "next/link";
-import Image from "next/image";
-import { IconArrowUpRight, IconBulb } from "@tabler/icons-react";
-import { AuroraText } from "@/components/ui/aurora-text";
+import { IconArrowRight } from "@tabler/icons-react";
 import { projects } from "@/data/projects";
+import NoirFeatureCard from "./NoirFeatureCard";
 
 const Projects = () => {
+  return (
+    <section
+      id="projects"
+      className="relative py-24 bg-[#08080b] border-t border-zinc-900 overflow-hidden font-editorial"
+    >
+      <div className="max-w-[1280px] mx-auto px-5 sm:px-6 relative z-10">
+        {/* Section Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 border-b border-zinc-900 pb-8">
+          <div>
+            <div className="flex items-center gap-3 mb-3">
+              <span className="h-[2px] w-8 bg-[#e11d2e]" />
+              <span className="text-xs font-mono font-bold uppercase tracking-[0.2em] text-[#ff1e2e]">
+                Case Files
+              </span>
+            </div>
+            <h2 className="font-display uppercase text-4xl sm:text-5xl md:text-6xl text-[#f5f2eb] leading-none">
+              Selected Projects
+            </h2>
+            <p className="text-[#8b8d98] text-base sm:text-lg mt-4">
+              Applied engineering across AI, Computer Vision, and Network Security.
+            </p>
+          </div>
 
-    return (
-        <section id="projects" className="relative py-20 bg-black overflow-hidden">
-            <div className="max-w-7xl mx-auto px-6 relative z-10">
-                <div className="mb-16 text-center">
-                    <BlurFade delay={0.2} inView>
-                        <h2 className="text-4xl md:text-5xl font-bold text-white pb-2 leading-normal relative z-10 overflow-visible">
-                            Selected <AuroraText colors={["#a855f7", "#ffffff", "#c084fc", "#faf5ff"]} speed={1.5}>Projects</AuroraText>
-                        </h2>
-                        <p className="text-gray-400 text-lg mt-4 relative z-0">
-                            Showcasing my work in AI, Machine Learning, and Cybersecurity
-                        </p>
-                    </BlurFade>
-                </div>
+          <Link
+            href="/projects"
+            className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-[0.16em] text-[#f5f2eb] hover:text-[#ff1e2e] transition-colors shrink-0"
+          >
+            All Case Files <IconArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-7xl mx-auto">
-                    {projects.map((project, index) => (
-                        <BlurFade key={project.slug} delay={0.2 + index * 0.1} inView>
-                            <Link
-                                href={`/projects/${project.slug}`}
-                                target="_blank"
-                                className="group relative block rounded-3xl bg-zinc-900/50 border border-zinc-800 overflow-hidden hover:border-zinc-700 transition-colors h-full"
-                            >
-                                {/* Card Header */}
-                                <div className="flex justify-between items-center p-6 relative z-20">
-                                    <div className="flex items-center gap-2 text-zinc-400">
-                                        <IconBulb className="w-5 h-5" />
-                                        <span className="text-sm font-medium">Project</span>
-                                    </div>
-                                    <div className="text-zinc-400 group-hover:text-white transition-colors">
-                                        <IconArrowUpRight className="w-5 h-5" />
-                                    </div>
-                                </div>
-
-                                {/* Image Container */}
-                                <div className="relative w-full aspect-[16/10] mt-2">
-                                    <Image
-                                        src={project.coverImage}
-                                        alt={`${project.title} - ${project.subtitle}`}
-                                        fill
-                                        className="object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-500"
-                                    />
-                                    {/* Gradient Overlay */}
-                                    <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent" />
-
-                                    {/* Content Overlay */}
-                                    <div className="absolute bottom-0 left-0 p-6 w-full">
-                                        <h3 className="text-xl md:text-2xl font-bold text-white mb-2 leading-tight">
-                                            {project.title}
-                                        </h3>
-                                        <p className="text-zinc-400 text-sm md:text-base line-clamp-2">
-                                            {project.subtitle}
-                                        </p>
-                                    </div>
-                                </div>
-                            </Link>
-                        </BlurFade>
-                    ))}
-                </div>
-
-                <div className="mt-16 text-center">
-                    <Link
-                        href="/projects"
-                        className="inline-flex items-center gap-2 px-8 py-3 bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 rounded-full text-white font-medium transition-all"
-                    >
-                        See all projects
-                    </Link>
-                </div>
-            </div >
-        </section >
-    );
+        {/* Original Obsidian & Crimson Noir Dossier Cards */}
+        <div className="space-y-8 md:space-y-10">
+          {projects.map((project, index) => (
+            <NoirFeatureCard
+              key={project.slug}
+              index={index}
+              code={`PRJ // ${String(index + 1).padStart(2, "0")}`}
+              title={project.title}
+              meta={`${project.role} • ${project.duration}`}
+              description={project.overview}
+              image={project.coverImage}
+              href={`/projects/${project.slug}`}
+              ctaLabel="Inspect Dossier"
+              tags={project.technologies}
+              externalUrl={project.githubUrl}
+              externalLabel="GitHub"
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
 };
 
 export default Projects;

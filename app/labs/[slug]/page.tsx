@@ -3,205 +3,230 @@ import { getLabBySlug, labProjects } from "@/data/labs";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
-import { IconArrowLeft, IconBrandGithub, IconCalendar, IconUser, IconCode } from "@tabler/icons-react";
-import { BlurFade } from "@/components/ui/blur-fade";
+import { IconArrowLeft, IconArrowRight, IconBrandGithub } from "@tabler/icons-react";
+import Nav from "../../components/Nav";
+import Footer from "../../components/Footer";
+import NoirPageHeader from "../../components/NoirPageHeader";
 
-// Fix for Next.js 16 params
-export async function generateMetadata(props: { params: Promise<{ slug: string }> }) {
-    const params = await props.params;
-    const project = getLabBySlug(params.slug);
-    if (!project) return { title: "Project Not Found" };
-    return {
-        title: `${project.title} | Labs`,
-        description: project.subtitle,
-    };
+export async function generateMetadata(props: {
+  params: Promise<{ slug: string }>;
+}) {
+  const params = await props.params;
+  const project = getLabBySlug(params.slug);
+  if (!project) return { title: "Lab Not Found" };
+  return {
+    title: `${project.title} | Labs`,
+    description: project.subtitle,
+  };
 }
 
-// Generate static params for all labs to avoid 404s on static export if used
 export async function generateStaticParams() {
-    return labProjects.map((project) => ({
-        slug: project.slug,
-    }));
+  return labProjects.map((project) => ({
+    slug: project.slug,
+  }));
 }
 
-export default async function LabPage(props: { params: Promise<{ slug: string }> }) {
-    const params = await props.params;
-    const project = getLabBySlug(params.slug);
+export default async function LabPage(props: {
+  params: Promise<{ slug: string }>;
+}) {
+  const params = await props.params;
+  const currentIndex = labProjects.findIndex((p) => p.slug === params.slug);
 
-    if (!project) {
-        notFound();
-    }
+  if (currentIndex === -1) {
+    notFound();
+  }
 
-    return (
-        <article className="min-h-screen bg-black text-white pt-24 pb-20">
-            {/* Hero Image Background (Dimmed) */}
-            <div className="absolute top-0 left-0 w-full h-[60vh] overflow-hidden opacity-20 pointer-events-none">
-                <Image
-                    src={project.coverImage}
-                    alt={project.title}
-                    fill
-                    className="object-cover blur-sm"
-                />
-                <div className="absolute inset-0 bg-gradient-to-b from-black/0 via-black/50 to-black" />
-            </div>
+  const project = labProjects[currentIndex];
+  const prevLab = currentIndex > 0 ? labProjects[currentIndex - 1] : null;
+  const nextLab =
+    currentIndex < labProjects.length - 1 ? labProjects[currentIndex + 1] : null;
 
-            <div className="max-w-7xl mx-auto px-6 relative z-10">
+  return (
+    <div className="min-h-screen bg-[#060608] text-[#f5f2eb] font-editorial">
+      <Nav />
 
-                {/* Back Nav */}
-                <BlurFade delay={0.1} inView>
-                    <Link
-                        href="/#defense"
-                        className="inline-flex items-center text-zinc-400 hover:text-white mb-8 transition-colors group"
-                    >
-                        <IconArrowLeft className="w-5 h-5 mr-2 group-hover:-translate-x-1 transition-transform" />
-                        Back to Labs
-                    </Link>
-                </BlurFade>
+      <main>
+        <NoirPageHeader
+          kicker={`LAB 0${currentIndex + 1} // NETWORK LAB`}
+          title={project.title}
+          subtitle={project.subtitle}
+          image={project.coverImage}
+          tags={project.technologies}
+          meta={`${project.rol} • ${project.duration}`}
+        />
 
-                {/* Header */}
-                <header className="mb-16">
-                    <BlurFade delay={0.2} inView>
-                        <div className="flex flex-wrap gap-4 text-sm text-purple-400 font-mono mb-4">
-                            <span className="bg-purple-900/30 px-3 py-1 rounded border border-purple-500/30">{project.duration}</span>
-                            <span className="bg-blue-900/30 px-3 py-1 rounded border border-blue-500/30">{project.rol}</span>
+        <section className="max-w-[1160px] mx-auto px-5 sm:px-6 py-12 sm:py-16">
+          <article className="relative bg-[#0c0c10] border border-zinc-800 p-6 sm:p-10 md:p-14">
+            <span className="pointer-events-none absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-[#e11d2e]" />
+            <span className="pointer-events-none absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-[#e11d2e]" />
+
+            <Link
+              href="/labs"
+              className="inline-flex items-center text-xs font-mono font-bold uppercase tracking-[0.16em] text-[#8b8d98] hover:text-[#ff1e2e] mb-8 transition-colors group"
+            >
+              <IconArrowLeft className="w-4 h-4 mr-2 group-hover:-translate-x-1 transition-transform" />
+              All Network Labs
+            </Link>
+
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
+              <div className="lg:col-span-2 space-y-12">
+                <section>
+                  <h2 className="font-display uppercase text-3xl text-[#f5f2eb] mb-4 pb-2 border-b-2 border-[#e11d2e] inline-block">
+                    Overview
+                  </h2>
+                  <p className="text-[#f5f2eb]/80 text-lg leading-[1.75] mt-2">
+                    {project.overview}
+                  </p>
+                </section>
+
+                <section>
+                  <h2 className="font-display uppercase text-3xl text-[#f5f2eb] mb-6 pb-2 border-b-2 border-[#e11d2e] inline-block">
+                    Methodology
+                  </h2>
+                  <div className="space-y-4 mt-2">
+                    {project.methodology.map((step, idx) => (
+                      <div
+                        key={step.title}
+                        className="bg-[#060608] border border-zinc-800 border-l-4 border-l-[#e11d2e] p-6 relative overflow-hidden"
+                      >
+                        <div className="absolute right-4 -top-2 font-display text-7xl text-white/5 pointer-events-none select-none">
+                          0{idx + 1}
                         </div>
-                        <h1 className="text-4xl md:text-6xl font-bold font-sans mb-4 leading-tight">{project.title}</h1>
-                        <p className="text-xl text-zinc-400 max-w-3xl">{project.subtitle}</p>
-                    </BlurFade>
-                </header>
+                        <h3 className="font-display uppercase text-xl text-[#f5f2eb] mb-2 relative z-10">
+                          0{idx + 1}. {step.title}
+                        </h3>
+                        <p className="text-[#8b8d98] leading-relaxed relative z-10">
+                          {step.description}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </section>
 
-                <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
-
-                    {/* Left Column: Main Content */}
-                    <div className="lg:col-span-2 space-y-12">
-
-                        {/* Overview */}
-                        <BlurFade delay={0.3} inView>
-                            <section>
-                                <h2 className="text-2xl font-bold text-white mb-4 flex items-center gap-2">
-                                    <span className="w-8 h-1 bg-purple-500 rounded-full" /> Overview
-                                </h2>
-                                <p className="text-zinc-300 text-lg leading-relaxed">{project.overview}</p>
-                            </section>
-                        </BlurFade>
-
-                        {/* Methodology */}
-                        <BlurFade delay={0.4} inView>
-                            <section>
-                                <h2 className="text-2xl font-bold text-white mb-6 flex items-center gap-2">
-                                    <span className="w-8 h-1 bg-blue-500 rounded-full" /> Methodology
-                                </h2>
-                                <div className="space-y-6">
-                                    {project.methodology.map((step, idx) => (
-                                        <div key={idx} className="bg-zinc-900/40 border border-zinc-800 p-6 rounded-xl relative overflow-hidden group hover:border-zinc-700 transition-colors">
-                                            <div className="absolute -right-4 -top-4 text-9xl font-bold text-zinc-800/20 group-hover:text-zinc-800/40 transition-colors pointer-events-none select-none">
-                                                {idx + 1}
-                                            </div>
-                                            <h3 className="text-xl font-bold text-white mb-2 relative z-10">{step.title}</h3>
-                                            <p className="text-zinc-400 relative z-10">{step.description}</p>
-                                        </div>
-                                    ))}
-                                </div>
-                            </section>
-                        </BlurFade>
-
-                        {/* Project Gallery */}
-                        {project.images && project.images.length > 0 && (
-                            <BlurFade delay={0.6} inView>
-                                <section>
-                                    <h2 className="text-2xl font-bold text-white mb-6 flex items-center gap-2">
-                                        <span className="w-8 h-1 bg-pink-500 rounded-full" /> Visual Walkthrough
-                                    </h2>
-                                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                        {project.images.map((img, idx) => (
-                                            <div key={idx} className="relative aspect-video rounded-xl overflow-hidden border border-zinc-800 group">
-                                                <Image
-                                                    src={img}
-                                                    alt={`${project.title} screenshot ${idx + 1}`}
-                                                    fill
-                                                    className="object-cover group-hover:scale-105 transition-transform duration-500"
-                                                />
-                                            </div>
-                                        ))}
-                                    </div>
-                                </section>
-                            </BlurFade>
-                        )}
-
-                        {/* Code Snippet */}
-                        <BlurFade delay={0.5} inView>
-                            <section>
-                                <h2 className="text-2xl font-bold text-white mb-6 flex items-center gap-2">
-                                    <span className="w-8 h-1 bg-green-500 rounded-full" /> Code Spotlight
-                                </h2>
-                                <div className="rounded-xl overflow-hidden border border-zinc-800 bg-[#0d1117]">
-                                    <div className="flex items-center justify-between px-4 py-2 bg-zinc-900 border-b border-zinc-800">
-                                        <div className="flex items-center gap-2">
-                                            <div className="w-3 h-3 rounded-full bg-red-500" />
-                                            <div className="w-3 h-3 rounded-full bg-yellow-500" />
-                                            <div className="w-3 h-3 rounded-full bg-green-500" />
-                                        </div>
-                                        <span className="text-xs text-zinc-500 font-mono">{project.codeSnippet.filename}</span>
-                                    </div>
-                                    <div className="p-4 overflow-x-auto">
-                                        <pre className="font-mono text-sm leading-relaxed text-zinc-300">
-                                            <code>{project.codeSnippet.code}</code>
-                                        </pre>
-                                    </div>
-                                </div>
-                            </section>
-                        </BlurFade>
-
+                {project.images && project.images.length > 0 && (
+                  <section>
+                    <h2 className="font-display uppercase text-3xl text-[#f5f2eb] mb-6 pb-2 border-b-2 border-[#e11d2e] inline-block">
+                      Visual Walkthrough
+                    </h2>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-2">
+                      {project.images.map((img, idx) => (
+                        <div
+                          key={img}
+                          className="relative aspect-video overflow-hidden border border-zinc-800 bg-black"
+                        >
+                          <Image
+                            src={img}
+                            alt={`${project.title} screenshot ${idx + 1}`}
+                            fill
+                            sizes="(max-width: 768px) 100vw, 400px"
+                            className="object-cover"
+                          />
+                        </div>
+                      ))}
                     </div>
+                  </section>
+                )}
 
-                    {/* Right Column: Sidebar */}
-                    <div className="space-y-8">
-
-                        {/* Tech Stack */}
-                        <BlurFade delay={0.4} inView>
-                            <div className="bg-zinc-900/30 border border-zinc-800 rounded-2xl p-6">
-                                <h3 className="text-lg font-bold text-white mb-4">Technologies</h3>
-                                <div className="flex flex-wrap gap-2">
-                                    {project.technologies.map(tech => (
-                                        <span key={tech} className="px-3 py-1 bg-zinc-800 border border-zinc-700 rounded-full text-xs text-zinc-300">
-                                            {tech}
-                                        </span>
-                                    ))}
-                                </div>
-                            </div>
-                        </BlurFade>
-
-                        {/* Features List */}
-                        <BlurFade delay={0.5} inView>
-                            <div className="bg-zinc-900/30 border border-zinc-800 rounded-2xl p-6">
-                                <h3 className="text-lg font-bold text-white mb-4">Key Features</h3>
-                                <ul className="space-y-3">
-                                    {project.features.map((feature, idx) => (
-                                        <li key={idx} className="flex items-start gap-3 text-sm text-zinc-400">
-                                            <div className="w-1.5 h-1.5 mt-1.5 bg-purple-500 rounded-full flex-shrink-0" />
-                                            {feature}
-                                        </li>
-                                    ))}
-                                </ul>
-                            </div>
-                        </BlurFade>
-
-                        {/* Github Link */}
-                        {project.githubUrl && (
-                            <BlurFade delay={0.6} inView>
-                                <a
-                                    href={project.githubUrl}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="block w-full py-3 bg-white text-black font-bold text-center rounded-xl hover:bg-zinc-200 transition-colors flex items-center justify-center gap-2"
-                                >
-                                    <IconBrandGithub className="w-5 h-5" /> View Source
-                                </a>
-                            </BlurFade>
-                        )}
+                <section>
+                  <h2 className="font-display uppercase text-3xl text-[#f5f2eb] mb-6 pb-2 border-b-2 border-[#e11d2e] inline-block">
+                    CLI Output
+                  </h2>
+                  <div className="border border-zinc-800 bg-[#060608] overflow-hidden mt-2">
+                    <div className="flex items-center justify-between px-4 py-2.5 bg-[#101015] border-b border-zinc-800">
+                      <div className="flex items-center gap-2">
+                        <span className="w-2.5 h-2.5 bg-[#e11d2e]" />
+                        <span className="w-2.5 h-2.5 bg-zinc-600" />
+                        <span className="w-2.5 h-2.5 bg-zinc-700" />
+                      </div>
+                      <span className="text-xs text-[#8b8d98] font-mono">
+                        {project.codeSnippet.filename}
+                      </span>
                     </div>
+                    <div className="p-5 overflow-x-auto">
+                      <pre className="font-mono text-sm leading-relaxed text-[#f5f2eb]/90">
+                        <code>{project.codeSnippet.code}</code>
+                      </pre>
+                    </div>
+                  </div>
+                </section>
+              </div>
+
+              <aside className="space-y-6">
+                <div className="bg-[#060608] border border-zinc-800 p-6">
+                  <h3 className="font-display uppercase text-xl text-[#f5f2eb] mb-4">
+                    Technologies
+                  </h3>
+                  <div className="flex flex-wrap gap-2">
+                    {project.technologies.map((tech) => (
+                      <span
+                        key={tech}
+                        className="px-3 py-1 border border-zinc-700 bg-[#0c0c10] text-[#f5f2eb] text-[11px] font-mono uppercase tracking-wider"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
                 </div>
+
+                <div className="bg-[#060608] border border-zinc-800 p-6">
+                  <h3 className="font-display uppercase text-xl text-[#f5f2eb] mb-4">
+                    Key Outcomes
+                  </h3>
+                  <ul className="space-y-3">
+                    {project.features.map((feature, idx) => (
+                      <li
+                        key={idx}
+                        className="flex items-start gap-3 text-sm text-[#8b8d98] leading-relaxed"
+                      >
+                        <span className="w-2 h-2 mt-1.5 bg-[#e11d2e] shrink-0" />
+                        <span>{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                {project.githubUrl && (
+                  <a
+                    href={project.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full py-4 bg-[#e11d2e] hover:bg-[#ff1e2e] text-white font-mono font-bold text-xs uppercase tracking-[0.16em] transition-colors flex items-center justify-center gap-2"
+                  >
+                    <IconBrandGithub className="w-4 h-4" />
+                    View Repository
+                  </a>
+                )}
+              </aside>
             </div>
-        </article>
-    );
+
+            <div className="mt-16 pt-8 border-t border-zinc-800 flex flex-col sm:flex-row justify-between gap-4">
+              {prevLab ? (
+                <Link
+                  href={`/labs/${prevLab.slug}`}
+                  className="inline-flex items-center gap-2 px-5 py-3 border border-zinc-700 hover:border-[#e11d2e] text-[#f5f2eb] hover:text-[#ff1e2e] font-mono font-bold text-xs uppercase tracking-[0.14em] transition-colors"
+                >
+                  <IconArrowLeft className="w-4 h-4" />
+                  {prevLab.title}
+                </Link>
+              ) : (
+                <div />
+              )}
+
+              {nextLab && (
+                <Link
+                  href={`/labs/${nextLab.slug}`}
+                  className="inline-flex items-center gap-2 px-5 py-3 bg-[#e11d2e] hover:bg-[#ff1e2e] text-white font-mono font-bold text-xs uppercase tracking-[0.14em] transition-colors sm:ml-auto"
+                >
+                  {nextLab.title}
+                  <IconArrowRight className="w-4 h-4" />
+                </Link>
+              )}
+            </div>
+          </article>
+        </section>
+      </main>
+
+      <Footer />
+    </div>
+  );
 }

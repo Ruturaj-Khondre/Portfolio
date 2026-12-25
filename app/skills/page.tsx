@@ -1,184 +1,210 @@
 import React from "react";
-import { BlurFade } from "@/components/ui/blur-fade";
-import { AuroraText } from "@/components/ui/aurora-text";
-import { IconShieldLock, IconNetwork, IconTerminal2, IconCode, IconCertificate, IconCpu } from "@tabler/icons-react";
+import Link from "next/link";
+import {
+  IconCertificate,
+  IconCloudLock,
+  IconNetwork,
+  IconServerCog,
+  IconShieldLock,
+  IconArrowRight,
+} from "@tabler/icons-react";
+import Nav from "../components/Nav";
+import Footer from "../components/Footer";
+import NoirPageHeader from "../components/NoirPageHeader";
 
 export const metadata = {
-  title: "Skills | Ruturaj Khondre",
-  description: "Detailed breakdown of technical skills, certifications, and expertise in Cybersecurity, Networking, and AI.",
+  title: "Technical Arsenal | Ruturaj Khondre",
+  description:
+    "Detailed breakdown of technical skills, CDAC PGCP-ITISS training, and certifications in Networking, Security, Cloud, and DevSecOps.",
 };
 
-interface SkillItem {
-  name: string;
-  level: number; // 1-100
-  icon?: React.ReactNode;
-}
-
-interface SkillCategory {
-  title: string;
-  description: string;
-  icon: React.ReactNode;
-  skills: SkillItem[];
-}
-
-const skillCategories: SkillCategory[] = [
+const skillCategories = [
   {
-    title: "Offensive Security",
-    description: "Red Teaming, Penetration Testing & Vulnerability Assessment",
-    icon: <IconShieldLock className="w-6 h-6 text-red-400" />,
+    code: "01",
+    title: "Networking & Infrastructure",
+    description: "Enterprise routing, Layer-2 switching, ACL hardening, and SDN",
+    icon: IconNetwork,
     skills: [
-      { name: "Metasploit Framework", level: 90 },
-      { name: "Burp Suite Pro", level: 85 },
-      { name: "Nmap / Zenmap", level: 95 },
-      { name: "Wireshark", level: 90 },
-      { name: "Kali Linux", level: 95 },
-      { name: "OWASP Top 10", level: 90 },
+      { name: "TCP/IP, VLSM & Subnetting", level: 95 },
+      { name: "OSPF, EIGRP & eBGP Routing", level: 88 },
+      { name: "VLAN, STP & Inter-VLAN", level: 90 },
+      { name: "Cisco ACLs, AAA (TACACS+/RADIUS)", level: 85 },
+      { name: "SDN & Mininet Simulation", level: 78 },
     ],
   },
   {
-    title: "Defensive Security",
-    description: "Blue Teaming, SOC Operations & Incident Response",
-    icon: <IconCpu className="w-6 h-6 text-blue-400" />,
+    code: "02",
+    title: "Defense, SOC & SIEM",
+    description: "Perimeter filtering, intrusion detection, monitoring & incident response",
+    icon: IconShieldLock,
     skills: [
-      { name: "Splunk (SIEM)", level: 85 },
-      { name: "Snort / Suricata", level: 80 },
-      { name: "Firewall Config (Cisco/Palo Alto)", level: 75 },
-      { name: "Forensics (Volatility)", level: 70 },
-      { name: "Endpoint Security", level: 80 },
+      { name: "pfSense, DMZ & iptables (SPI)", level: 90 },
+      { name: "Wireshark & tcpdump Forensics", level: 92 },
+      { name: "Snort, OSSEC & Suricata IPS", level: 85 },
+      { name: "Wazuh SIEM & ELK Stack", level: 82 },
+      { name: "OpenVPN, IPsec & SOC Playbooks", level: 84 },
     ],
   },
   {
-    title: "Networking",
-    description: "Infrastructure, Protocols & Architecture",
-    icon: <IconNetwork className="w-6 h-6 text-green-400" />,
+    code: "03",
+    title: "Windows AD & Linux Systems",
+    description: "Identity services, hardening, storage & shell automation",
+    icon: IconServerCog,
     skills: [
-      { name: "TCP/IP Suite", level: 95 },
-      { name: "Routing & Switching (OSPF/BGP)", level: 85 },
-      { name: "VPN / IPsec", level: 80 },
-      { name: "SDN (Software Defined Networking)", level: 75 },
-      { name: "Network Mapping", level: 90 },
+      { name: "Active Directory, FSMO & GPO", level: 86 },
+      { name: "Linux LVM, OpenSSH & POSIX ACLs", level: 90 },
+      { name: "DNS, DHCP, IPAM & LDAP", level: 84 },
+      { name: "Bash & PowerShell Automation", level: 88 },
+      { name: "Apache Clustering & Load Balancing", level: 80 },
     ],
   },
   {
-    title: "Development & AI",
-    description: "Security Automation & Machine Learning",
-    icon: <IconCode className="w-6 h-6 text-purple-400" />,
+    code: "04",
+    title: "Cloud, Containers & IaC",
+    description: "Automated delivery pipelines, Kubernetes & Terraform",
+    icon: IconCloudLock,
     skills: [
-      { name: "Python (Scripting/Automation)", level: 90 },
-      { name: "TensorFlow / Keras", level: 80 },
-      { name: "Next.js / React", level: 75 },
-      { name: "Bash Scripting", level: 85 },
-      { name: "Git / Version Control", level: 90 },
+      { name: "AWS (VPC, EC2, S3, Lambda)", level: 82 },
+      { name: "Docker & Docker Compose", level: 88 },
+      { name: "Kubernetes & Docker Swarm", level: 78 },
+      { name: "Jenkins CI/CD & GitHub", level: 82 },
+      { name: "Terraform (S3 State) & Ansible", level: 80 },
     ],
   },
 ];
 
 const certifications = [
   {
+    name: "PGCP-ITISS (CDAC ACTS Pune)",
+    issuer: "Centre for Development of Advanced Computing",
+    status: "In Progress • Aug 2026",
+  },
+  {
     name: "CompTIA Security+",
     issuer: "CompTIA",
-    date: "2023",
-    color: "from-red-500 to-orange-500",
+    status: "Certified • 2023",
+  },
+  {
+    name: "CCNA (Network Associate)",
+    issuer: "Cisco",
+    status: "Certified • 2023",
   },
   {
     name: "Certified Ethical Hacker (CEH)",
     issuer: "EC-Council",
-    date: "In Progress",
-    color: "from-blue-500 to-cyan-500",
-  },
-  {
-    name: "Cisco Certified Network Associate (CCNA)",
-    issuer: "Cisco",
-    date: "2023",
-    color: "from-green-500 to-emerald-500",
+    status: "In Progress",
   },
 ];
 
 export default function SkillsPage() {
   return (
-    <section className="relative min-h-screen pt-32 pb-20 bg-black overflow-hidden">
-      {/* Background Ambience */}
-      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-purple-900/20 rounded-full blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-blue-900/10 rounded-full blur-[120px] pointer-events-none" />
+    <div className="min-h-screen bg-[#060608] text-[#f5f2eb] font-editorial">
+      <Nav />
 
-      <div className="max-w-7xl mx-auto px-6 relative z-10">
+      <main>
+        <NoirPageHeader
+          kicker="Capabilities // Full Breakdown"
+          title="Technical Arsenal"
+          subtitle="Enterprise networking, dual-stack OS hardening, blue-team SOC detection, and cloud DevSecOps automation."
+          image="/darknet/hero-projects.jpg"
+        />
 
-        {/* Hero Header */}
-        <div className="mb-20 text-center">
-          <BlurFade delay={0.1} inView>
-            <h1 className="text-4xl md:text-6xl font-bold text-white mb-6">
-              Technical <AuroraText colors={["#FF9933", "#FFFFFF", "#FF3333"]} speed={1.5}>Arsenal</AuroraText>
-            </h1>
-            <p className="text-gray-400 text-lg md:text-xl max-w-2xl mx-auto">
-              A comprehensive breakdown of my capabilities across Offensive Security, Network Engineering, and Software Development.
-            </p>
-          </BlurFade>
-        </div>
-
-        {/* Certifications Section */}
-        <div className="mb-20">
-          <BlurFade delay={0.2} inView>
-            <div className="flex items-center gap-3 mb-8 justify-center md:justify-start">
-              <IconCertificate className="w-6 h-6 text-yellow-500" />
-              <h2 className="text-2xl font-bold text-white">Certifications</h2>
+        <section className="max-w-[1280px] mx-auto px-5 sm:px-6 py-16 sm:py-20">
+          {/* Certifications & Programs */}
+          <div className="mb-16">
+            <div className="flex items-center gap-3 mb-8">
+              <IconCertificate className="w-5 h-5 text-[#ff1e2e]" />
+              <h2 className="font-display uppercase text-3xl text-[#f5f2eb]">
+                Programs & Certifications
+              </h2>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {certifications.map((cert, idx) => (
-                <div key={idx} className="relative group p-1 rounded-2xl bg-gradient-to-br from-zinc-800 to-zinc-900 hover:from-zinc-700 hover:to-zinc-800 transition-all duration-300">
-                  <div className={`absolute inset-0 bg-gradient-to-r ${cert.color} opacity-0 group-hover:opacity-20 rounded-2xl transition-opacity blur-md`} />
-                  <div className="relative h-full bg-black/80 rounded-xl p-6 border border-zinc-700/50 backdrop-blur-sm flex flex-col justify-between">
-                    <div>
-                      <h3 className="text-lg font-bold text-white mb-1">{cert.name}</h3>
-                      <p className="text-sm text-zinc-400">{cert.issuer}</p>
-                    </div>
-                    <div className="mt-4 flex justify-between items-center">
-                      <span className="text-xs font-mono text-zinc-500">{cert.date}</span>
-                      <div className={`w-2 h-2 rounded-full bg-gradient-to-r ${cert.color}`} />
-                    </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              {certifications.map((cert) => (
+                <div
+                  key={cert.name}
+                  className="bg-[#0c0c10] border border-zinc-800 border-t-2 border-t-[#e11d2e] p-6 flex flex-col justify-between"
+                >
+                  <div>
+                    <h3 className="font-display uppercase text-xl text-[#f5f2eb] leading-snug">
+                      {cert.name}
+                    </h3>
+                    <p className="text-xs text-[#8b8d98] mt-2">{cert.issuer}</p>
                   </div>
+                  <p className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#ff1e2e] mt-5 pt-3 border-t border-zinc-900">
+                    {cert.status}
+                  </p>
                 </div>
               ))}
             </div>
-          </BlurFade>
-        </div>
+          </div>
 
-        {/* Skills Categories Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
-          {skillCategories.map((category, idx) => (
-            <BlurFade key={category.title} delay={0.3 + idx * 0.1} inView>
-              <div className="h-full bg-zinc-900/30 border border-zinc-800 rounded-3xl p-8 hover:border-zinc-700 transition-colors">
-                <div className="flex items-start gap-4 mb-8">
-                  <div className="p-3 bg-zinc-900 rounded-xl border border-zinc-700">
-                    {category.icon}
-                  </div>
-                  <div>
-                    <h3 className="text-xl font-bold text-white mb-1">{category.title}</h3>
-                    <p className="text-sm text-zinc-400">{category.description}</p>
-                  </div>
-                </div>
+          {/* Skills Categories */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {skillCategories.map((category) => {
+              const Icon = category.icon;
+              return (
+                <div
+                  key={category.title}
+                  className="relative bg-[#0c0c10] border border-zinc-800 p-7 sm:p-8"
+                >
+                  <span className="pointer-events-none absolute top-0 left-0 w-3 h-3 border-t-2 border-l-2 border-[#e11d2e]" />
 
-                <div className="space-y-6">
-                  {category.skills.map((skill) => (
-                    <div key={skill.name}>
-                      <div className="flex justify-between text-sm mb-2">
-                        <span className="text-zinc-200 font-medium">{skill.name}</span>
-                        <span className="text-zinc-500">{skill.level}%</span>
+                  <div className="flex items-start justify-between gap-4 mb-8">
+                    <div className="flex items-start gap-4">
+                      <div className="p-3 bg-[#060608] border border-zinc-800">
+                        <Icon className="w-5 h-5 text-[#ff1e2e]" />
                       </div>
-                      <div className="h-2 w-full bg-zinc-800 rounded-full overflow-hidden">
-                        <div
-                          className="h-full bg-gradient-to-r from-purple-600 to-blue-500 rounded-full"
-                          style={{ width: `${skill.level}%` }}
-                        />
+                      <div>
+                        <h3 className="font-display uppercase text-2xl text-[#f5f2eb]">
+                          {category.title}
+                        </h3>
+                        <p className="text-xs text-[#8b8d98] mt-1">
+                          {category.description}
+                        </p>
                       </div>
                     </div>
-                  ))}
+                    <span className="font-display text-3xl text-white/10">
+                      {category.code}
+                    </span>
+                  </div>
+
+                  <div className="space-y-5">
+                    {category.skills.map((skill) => (
+                      <div key={skill.name}>
+                        <div className="flex justify-between text-xs font-mono mb-2">
+                          <span className="text-[#f5f2eb]/90 uppercase tracking-wide">
+                            {skill.name}
+                          </span>
+                          <span className="text-[#8b8d98]">{skill.level}%</span>
+                        </div>
+                        <div className="h-1.5 w-full bg-zinc-900 overflow-hidden">
+                          <div
+                            className="h-full bg-[#e11d2e]"
+                            style={{ width: `${skill.level}%` }}
+                          />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
                 </div>
-              </div>
-            </BlurFade>
-          ))}
-        </div>
-      </div>
-    </section>
+              );
+            })}
+          </div>
+
+          <div className="mt-14 text-center">
+            <Link
+              href="/journey"
+              className="inline-flex items-center gap-2 bg-[#e11d2e] hover:bg-[#ff1e2e] text-white px-7 py-3.5 text-xs font-mono font-bold uppercase tracking-[0.16em] transition-colors"
+            >
+              See Full CDAC ITISS Curriculum Journey
+              <IconArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+        </section>
+      </main>
+
+      <Footer />
+    </div>
   );
 }

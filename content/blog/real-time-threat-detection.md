@@ -3,7 +3,7 @@ title: "Real-time Threat Detection with AI"
 date: "2024-03-15"
 excerpt: "Exploring how Artificial Intelligence is transforming the landscape of cybersecurity by enabling real-time threat detection and automated response systems."
 tags: ["Cybersecurity", "AI", "Threat Detection"]
-coverImage: "/threat-detection.jpg"
+coverImage: "/darknet/blog-threat-detection.jpg"
 author: "Ruturaj Khondre"
 ---
 

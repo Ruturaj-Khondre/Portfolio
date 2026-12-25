@@ -3,7 +3,7 @@ title: "AI in Security Analysis: Beyond the Hype"
 date: "2024-04-10"
 excerpt: "Machine Learning isn't a silver bullet, but it is a powerful weapon. How security analysts are leveraging AI to handle the data deluge."
 tags: ["AI", "Security Analysis", "Data Science"]
-coverImage: "/gender-bias.png"
+coverImage: "/darknet/blog-ai-security.jpg"
 author: "Ruturaj Khondre"
 ---
 

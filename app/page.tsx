@@ -1,38 +1,36 @@
 import React from "react";
-import Nav from "./components/Nav"
+import Nav from "./components/Nav";
 import Intro from "./components/Intro";
-import GlobeSection from "./components/GlobeSection";
-import Footer from "./components/Footer";
-import Defense from "./components/Defense";
-import Skills from "./components/Skills";
+import JourneyTeaser from "./components/JourneyTeaser";
 import Projects from "./components/Projects";
+import DailyUpdates from "./components/DailyUpdates";
+import Skills from "./components/Skills";
 import Labs from "./components/Labs";
+import Defense from "./components/Defense";
+import GlobeSection from "./components/GlobeSection";
 import Contact from "./components/Contact";
+import Footer from "./components/Footer";
 import LoadingScreen from "./components/LoadingScreen";
+import { getAllPosts } from "@/lib/blog";
 
 export default function Page() {
+  const posts = getAllPosts();
+
   return (
     <>
       <LoadingScreen />
-      <div className="min-h-screen bg-black text-white antialiased">
+      <div className="min-h-screen bg-[#060608] text-[#f5f2eb] antialiased">
         <Nav />
         <main>
           <Intro />
-
-          {/* Dark Horizon Glow Background for lower sections */}
-          <div
-            className="relative w-full"
-            style={{
-              background: "radial-gradient(125% 125% at 50% 10%, #000000 40%, #0d1a36 100%)",
-            }}
-          >
-            <GlobeSection />
-            <Defense />
-            <Skills />
-            <Projects />
-            <Labs />
-            <Contact />
-          </div>
+          <JourneyTeaser />
+          <Projects />
+          <DailyUpdates posts={posts} />
+          <Skills />
+          <Labs />
+          <Defense />
+          <GlobeSection />
+          <Contact />
         </main>
         <Footer />
       </div>

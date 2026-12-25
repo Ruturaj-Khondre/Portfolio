@@ -2,131 +2,121 @@
 
 import React from "react";
 import Globe from "@/components/ui/globe";
-import { AnimatedList } from "@/components/ui/animated-list";
-import { cn } from "@/lib/utils";
-import { FaGithub, FaLinkedin, FaInstagram } from "react-icons/fa";
+import { FaGithub, FaLinkedin, FaMapMarkerAlt, FaLink } from "react-icons/fa";
 import { SiGmail } from "react-icons/si";
 import { RiTwitterXFill } from "react-icons/ri";
-import { FaMapMarkerAlt, FaLink } from "react-icons/fa";
+import { IconArrowUpRight } from "@tabler/icons-react";
 
-interface SocialItem {
-  name: string;
-  icon: React.ReactNode;
-  color: string;
-  url: string;
-}
-
-const socialLinks: SocialItem[] = [
-  {
-    name: "Gmail",
-    icon: <SiGmail className="text-xl" />,
-    color: "#EA4335",
-    url: "mailto:your-email@gmail.com", // Update with your email
-  },
+const socialLinks = [
   {
     name: "GitHub",
-    icon: <FaGithub className="text-xl" />,
-    color: "#fff",
+    handle: "@RuturajKhondre",
+    icon: <FaGithub className="text-lg" />,
     url: "https://github.com/RuturajKhondre",
   },
   {
     name: "LinkedIn",
-    icon: <FaLinkedin className="text-xl" />,
-    color: "#0077B5",
+    handle: "in/ruturaj-khondre",
+    icon: <FaLinkedin className="text-lg" />,
     url: "https://www.linkedin.com/in/ruturaj-khondre",
   },
   {
-    name: "Instagram",
-    icon: <FaInstagram className="text-xl" />,
-    color: "#E4405F",
-    url: "https://www.instagram.com/", // Update with your Instagram username
+    name: "Email",
+    handle: "contact@ruturaj.dev",
+    icon: <SiGmail className="text-lg" />,
+    url: "mailto:contact@ruturaj.dev",
   },
   {
-    name: "X",
-    icon: <RiTwitterXFill className="text-xl" />,
-    color: "#fff",
+    name: "X / Twitter",
+    handle: "@RuturajKhondre",
+    icon: <RiTwitterXFill className="text-lg" />,
     url: "https://x.com/RuturajKhondre",
   },
 ];
 
-const SocialCard = ({ name, icon, color, url }: SocialItem) => {
-  return (
-    <a
-      href={url}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={cn(
-        "flex items-center gap-4 px-4 py-3 rounded-lg cursor-pointer",
-        "transition-all duration-200 ease-in-out hover:bg-gray-800/50",
-        "group"
-      )}
-    >
-      <div
-        className="flex items-center justify-center w-6 h-6"
-        style={{
-          color: color,
-        }}
-      >
-        {icon}
-      </div>
-      <span className="text-base text-gray-300 group-hover:text-white transition-colors">
-        {name}
-      </span>
-    </a>
-  );
-};
-
 export default function GlobeSection() {
   return (
-    <section className="relative flex items-center justify-center bg-black overflow-hidden pb-8 sm:pb-12 md:pb-16 lg:pb-20">
-      <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 items-start">
-          {/* Globe Section */}
-          <div className="relative flex items-center justify-center">
-            <div className="relative w-full max-w-[600px] rounded-2xl sm:rounded-3xl border border-gray-800 bg-black/20 backdrop-blur-sm overflow-hidden">
-              {/* Location Header */}
-              <div className="flex items-center gap-2 pt-4 sm:pt-6 md:pt-8 px-4 sm:px-6 md:px-8 mb-3 sm:mb-4">
-                <FaMapMarkerAlt className="text-white text-base sm:text-lg" />
-                <span className="text-white text-base sm:text-lg font-medium">Kolhapur, India</span>
-              </div>
+    <section className="relative py-20 bg-[#060608] border-t border-zinc-900 overflow-hidden font-editorial">
+      <div className="max-w-[1280px] mx-auto px-5 sm:px-6">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+          {/* Location & Globe Panel */}
+          <div className="relative bg-[#0c0c10] border border-zinc-800 overflow-hidden min-h-[360px] flex flex-col justify-between">
+            <span className="pointer-events-none absolute top-0 left-0 w-3 h-3 border-t-2 border-l-2 border-[#e11d2e] z-20" />
 
-              {/* Globe - Showing top half only with gradient fade at bottom */}
-              <div className="relative w-full h-[250px] sm:h-[300px] md:h-[350px] px-4 sm:px-6 md:px-8">
-                <div className="absolute -bottom-[100px] sm:-bottom-[125px] md:-bottom-[150px] left-1/2 -translate-x-1/2 w-[350px] sm:w-[425px] md:w-[500px] h-[350px] sm:h-[425px] md:h-[500px]">
-                  <Globe className="top-0" />
+            <div className="p-6 sm:p-8 flex items-center justify-between relative z-10">
+              <div className="flex items-center gap-3">
+                <FaMapMarkerAlt className="text-[#e11d2e] text-base" />
+                <div>
+                  <p className="text-[10px] font-mono uppercase tracking-[0.18em] text-[#8b8d98]">
+                    Base Coordinates
+                  </p>
+                  <p className="font-display uppercase text-2xl text-[#f5f2eb] leading-tight mt-0.5">
+                    Pune / Kolhapur, India
+                  </p>
                 </div>
-                {/* Gradient fade at bottom to blend with border */}
-                <div className="absolute bottom-0 left-0 right-0 h-16 sm:h-20 md:h-24 bg-gradient-to-t from-black/40 to-transparent pointer-events-none"></div>
               </div>
+              <span className="text-[10px] font-mono uppercase tracking-widest border border-zinc-800 bg-[#060608] px-2.5 py-1 text-[#8b8d98]">
+                IST UTC+5:30
+              </span>
+            </div>
+
+            <div className="relative w-full h-[250px] sm:h-[280px]">
+              <div className="absolute -bottom-[120px] sm:-bottom-[140px] left-1/2 -translate-x-1/2 w-[380px] sm:w-[440px] h-[380px] sm:h-[440px]">
+                <Globe className="top-0" />
+              </div>
+              <div className="absolute bottom-0 inset-x-0 h-20 bg-gradient-to-t from-[#0c0c10] to-transparent pointer-events-none" />
             </div>
           </div>
 
-          {/* Social Media Links Section */}
-          <div className="relative flex items-center justify-center">
-            <div className="w-full max-w-[600px] min-h-[300px] sm:min-h-[360px] md:h-[422px] rounded-2xl sm:rounded-3xl border border-gray-800 bg-black/20 backdrop-blur-sm overflow-hidden">
-              {/* Connect Header */}
-              <div className="flex items-center gap-2 sm:gap-3 pt-4 sm:pt-6 md:pt-8 px-4 sm:px-6 md:px-8 mb-4 sm:mb-6 md:mb-8">
-                <FaLink className="text-white text-lg sm:text-xl" />
-                <h2 className="text-xl sm:text-2xl font-semibold text-white">
-                  Connect
-                </h2>
-              </div>
+          {/* Direct Channels Panel */}
+          <div className="relative bg-[#0c0c10] border border-zinc-800 p-6 sm:p-8 flex flex-col justify-between">
+            <span className="pointer-events-none absolute top-0 left-0 w-3 h-3 border-t-2 border-l-2 border-[#e11d2e] z-20" />
 
-              {/* Social Links with Animation - Responsive height container */}
-              <div className="relative h-[220px] sm:h-[260px] md:h-[300px] px-4 sm:px-6 md:px-8 overflow-hidden">
-                <AnimatedList delay={1500}>
-                  {socialLinks.map((item, idx) => (
-                    <SocialCard {...item} key={idx} />
-                  ))}
-                </AnimatedList>
-                {/* Gradient fade at bottom for smooth transition */}
-                <div className="absolute bottom-0 left-0 right-0 h-24 sm:h-28 md:h-32 bg-gradient-to-t from-black/60 via-black/30 to-transparent pointer-events-none"></div>
+            <div>
+              <div className="flex items-center gap-3 mb-6">
+                <FaLink className="text-[#e11d2e] text-sm" />
+                <span className="text-xs font-mono font-bold uppercase tracking-[0.2em] text-[#ff1e2e]">
+                  Direct Channels
+                </span>
+              </div>
+              <h2 className="font-display uppercase text-3xl sm:text-4xl text-[#f5f2eb] mb-6">
+                Connect & Verify
+              </h2>
+
+              <div className="divide-y divide-zinc-900 border-y border-zinc-900">
+                {socialLinks.map((item) => (
+                  <a
+                    key={item.name}
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex items-center justify-between py-4 px-2 hover:bg-[#060608] transition-colors"
+                  >
+                    <div className="flex items-center gap-4">
+                      <span className="w-10 h-10 bg-[#060608] border border-zinc-800 group-hover:border-[#e11d2e] flex items-center justify-center text-[#f5f2eb] group-hover:text-[#ff1e2e] transition-colors">
+                        {item.icon}
+                      </span>
+                      <div>
+                        <p className="font-display uppercase text-lg text-[#f5f2eb] leading-none">
+                          {item.name}
+                        </p>
+                        <p className="text-xs font-mono text-[#8b8d98] mt-1">
+                          {item.handle}
+                        </p>
+                      </div>
+                    </div>
+                    <IconArrowUpRight className="w-4 h-4 text-[#8b8d98] group-hover:text-[#ff1e2e] transition-colors" />
+                  </a>
+                ))}
               </div>
             </div>
+
+            <p className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#8b8d98] mt-6">
+              Open to SOC Analyst, Network Security & Cloud/DevSecOps roles.
+            </p>
           </div>
         </div>
       </div>
     </section>
   );
 }
-
